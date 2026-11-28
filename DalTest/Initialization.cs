@@ -4,6 +4,7 @@ using Do;
 using DO;
 using System;
 
+
 namespace DalTest;
 public static class Initialization
 {
@@ -25,9 +26,9 @@ public static class Initialization
         Question q1 = new Question(0, Subject.Math, "What is 10 + 10?", 7);
         s_dal!.Question.Create(q1);
     }
-    public static void Initialize(IDal dal)
+    public static void Initialize()
     {
-        s_dal = dal; 
+        s_dal = DalApi.Factory.Get;
         createStudents();
         createTests();
         createQuestions();
