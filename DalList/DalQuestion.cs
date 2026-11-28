@@ -1,5 +1,8 @@
-﻿using DalFacade.DO;
-using DalFacade.DalApi;
+﻿using DalFacade.DalApi;
+using DalFacade.DO;
+using DO;
+using System.Reflection;
+using Tools;
 
 namespace Dal;
 
@@ -7,38 +10,75 @@ internal class DalQuestion : IQuestion
 {
     public int Create(Question item)
     {
-        int newId = DataSource.Config.NextQuestionId;
-        Question copy = item with { Id = newId }; // יצירת עותק עם המספר הרץ החדש
-        DataSource.Questions.Add(copy);
-        return newId;
+        string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
+        string funcName = MethodBase.GetCurrentMethod()!.Name;
+
+        LogManager.WriteToLog(projectName, funcName, "Starting Create Question");
+
+        if (DataSource.Questions.Any(q => q.Id == item.Id))
+            throw new DO.DalAlreadyExistsException($"Question with ID {item.Id} already exists");
+
+        DataSource.Questions.Add(item);
+
+        LogManager.WriteToLog(projectName, funcName, $"Finished Create Question with ID: {item.Id}");
+        return item.Id;
+    }
+    public Question? Read(Func<Question, bool> filter)
+    {
+        return DataSource.Questions.FirstOrDefault(filter);
     }
 
     public Question? Read(int id)
     {
-        return DataSource.Questions.FirstOrDefault(q => q.Id == id);
-    }
+        string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
+        string funcName = MethodBase.GetCurrentMethod()!.Name;
 
-    public List<Question> ReadAll()
+        LogManager.WriteToLog(projectName, funcName, $"Starting Read Question for ID: {id}");
+
+        Question? question = DataSource.Questions.FirstOrDefault(q => q.Id == id);
+
+        LogManager.WriteToLog(projectName, funcName, $"Finished Read Question for ID: {id}");
+        return question;
+    }
+    public List<Question?> ReadAll(Func<Question, bool>? filter = null)
     {
-        return new List<Question>(DataSource.Questions);
-    }
+        string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
+        string funcName = MethodBase.GetCurrentMethod()!.Name;
 
+        LogManager.WriteToLog(projectName, funcName, "Starting ReadAll Questions");
+
+        List<Question?> questions = filter == null
+                ? DataSource.Questions.Select(item => item).ToList()
+                : DataSource.Questions.Where(filter).ToList();
+
+        LogManager.WriteToLog(projectName, funcName, "Finished ReadAll Questions");
+        return questions;
+    }
     public void Update(Question item)
     {
-        var existing = Read(item.Id);
-        if (existing == null)
-            throw new Exception($"Question with ID {item.Id} does not exist");
+        string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
+        string funcName = MethodBase.GetCurrentMethod()!.Name;
 
+        LogManager.WriteToLog(projectName, funcName, $"Starting Update Question with ID: {item.Id}");
+
+        var existing = Read(item.Id);
+        if (existing == null) throw new DO.DalDoesNotExistException($"Question with ID {item.Id} does not exist");
         DataSource.Questions.Remove(existing);
         DataSource.Questions.Add(item);
-    }
 
+        LogManager.WriteToLog(projectName, funcName, $"Finished Update Question with ID: {item.Id}");
+    }
     public void Delete(int id)
     {
-        var existing = Read(id);
-        if (existing == null)
-            throw new Exception($"Question with ID {id} does not exist");
+        string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
+        string funcName = MethodBase.GetCurrentMethod()!.Name;
 
+        LogManager.WriteToLog(projectName, funcName, $"Starting Delete Question with ID: {id}");
+
+        var existing = Read(id);
+        if (existing == null) throw new DO.DalDoesNotExistException($"Question with ID {id} does not exist");
         DataSource.Questions.Remove(existing);
+
+        LogManager.WriteToLog(projectName, funcName, $"Finished Delete Question with ID: {id}");
     }
 }
