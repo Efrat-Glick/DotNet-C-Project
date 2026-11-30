@@ -13,3 +13,21 @@ C:\Users\User\Desktop\הנדסאים\כיתה יד\C#\Automated-examination-syst
 C:\Users\User\Desktop\הנדסאים\כיתה יד\C#\Automated-examination-system\DotNet-C-Project\DalList\bin\Debug\net10.0\DalFacade.dll
 C:\Users\User\Desktop\הנדסאים\כיתה יד\C#\Automated-examination-system\DotNet-C-Project\DalList\bin\Debug\net10.0\DalFacade.pdb
 C:\Users\User\Desktop\הנדסאים\כיתה יד\C#\Automated-examination-system\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.csproj.AssemblyReference.cache
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\DalList.deps.json
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\DalList.dll
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\DalList.pdb
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\DalFacade.dll
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\Tools.dll
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\DalFacade.pdb
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\bin\Debug\net10.0\Tools.pdb
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.csproj.AssemblyReference.cache
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.AssemblyInfoInputs.cache
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.AssemblyInfo.cs
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.csproj.CoreCompileInputs.cache
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.sourcelink.json
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.csproj.Up2Date
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.dll
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\refint\DalList.dll
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\DalList.pdb
+C:\Users\123\Documents\פרוייקט סי שארפ\DotNet-C-Project\DalList\obj\Debug\net10.0\ref\DalList.dll

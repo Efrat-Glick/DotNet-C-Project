@@ -1,13 +1,12 @@
 ﻿using DalFacade.DalApi;
-using DalFacade.DO;
-using DO;
 using System.Reflection;
 using Tools;
 
 namespace Dal;
-
+//מימוש ממשק ITest עבור ניהול אובייקטי Test
 internal class DalTest : ITest
 {
+    //  יצירת אובייקט Test חדש
     public int Create(Test item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -24,6 +23,7 @@ internal class DalTest : ITest
         return item.Id;
     }
 
+    //  קריאה של אובייקט Test לפי מזהה
     public Test? Read(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -36,10 +36,12 @@ internal class DalTest : ITest
         LogManager.WriteToLog(projectName, funcName, $"Finished Read Test for ID: {id}");
         return test;
     }
+    //  קריאה של אובייקט Test לפי תנאי מסנן
     public Test? Read(Func<Test, bool> filter)
     {
         return DataSource.Tests.FirstOrDefault(filter);
     }
+    //  קריאה של כל האובייקטים מסוג Test, עם אפשרות לסנן
     public List<Test?> ReadAll(Func<Test, bool>? filter = null)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -54,6 +56,7 @@ internal class DalTest : ITest
         LogManager.WriteToLog(projectName, funcName, "Finished ReadAll Tests");
         return tests;
     }
+    //  עדכון אובייקט Test קיים
     public void Update(Test item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -68,6 +71,7 @@ internal class DalTest : ITest
 
         LogManager.WriteToLog(projectName, funcName, $"Finished Update Test with ID: {item.Id}");
     }
+    //  מחיקה של אובייקט Test לפי מזהה
     public void Delete(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;

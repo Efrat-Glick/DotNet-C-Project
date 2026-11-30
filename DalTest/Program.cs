@@ -2,21 +2,21 @@ using DalFacade.DalApi;
 using DalFacade.DO;
 using Do;
 using DO;
-using System;
-using Dal;
-using Tools;
 using System.Reflection;
+using Tools;
 
 
 namespace DalTest;
 
 internal class Program
 {
+    //מופע יחיד של IDal
     private static readonly IDal s_dal = DalApi.Factory.Get;
 
 
     static void Main(string[] args)
     {
+        //  התחלת תהליך האתחול של המערכת עם נתוני דמה
         try
         {
             Console.WriteLine("Initializing system with dummy data...");
@@ -115,32 +115,48 @@ internal class Program
                 {
                     case 0: back = true; break;
                     case 1:
+                        // הוספת סטודנט חדש עם כל הפרטים כולל הדוא"ל החדש (מזהה נוסף)
                         Console.Write("Enter ID (Teudat Zehut): ");
                         int id = int.Parse(Console.ReadLine()!);
+
                         Console.Write("Enter Name: ");
                         string name = Console.ReadLine()!;
+
                         Console.Write("Enter Test ID: ");
                         int testId = int.Parse(Console.ReadLine()!);
+
                         Console.Write("Enter Grade: ");
                         int grade = int.Parse(Console.ReadLine()!);
 
-                        Student newStudent = new Student(id, name, testId, grade);
+                        // הקלט החדש - דוא"ל כמזהה נוסף (שנוסף ב-30.11.2026)
+                        Console.Write("Enter Email: ");
+                        string email = Console.ReadLine()!;
+
+                        Student newStudent = new Student(id, name, testId, grade, email);
                         s_dal.Student.Create(newStudent);
                         Console.WriteLine("Student added successfully!");
                         break;
                     case 2: Read(s_dal.Student); break;
                     case 3: ReadAll(s_dal.Student); break;
                     case 4:
+                        // עדכון סטודנט קיים עם כל הפרטים כולל הדוא"ל (מזהה נוסף)
                         Console.Write("Enter Student ID to update: ");
                         int updateId = int.Parse(Console.ReadLine()!);
+
                         Console.Write("Enter New Name: ");
                         string newName = Console.ReadLine()!;
+
                         Console.Write("Enter New Test ID: ");
                         int newTestId = int.Parse(Console.ReadLine()!);
+
                         Console.Write("Enter New Grade: ");
                         int newGrade = int.Parse(Console.ReadLine()!);
 
-                        Student updatedStudent = new Student(updateId, newName, newTestId, newGrade);
+                        // קלט הדוא"ל - כחלק מתהליך העדכון (שנוסף ב-30.11.2026)
+                        Console.Write("Enter New Email: ");
+                        string newEmail = Console.ReadLine()!;
+
+                        Student updatedStudent = new Student(updateId, newName, newTestId, newGrade, newEmail);
                         s_dal.Student.Update(updatedStudent);
                         Console.WriteLine("Student updated successfully!");
                         break;
@@ -148,7 +164,8 @@ internal class Program
                     default: Console.WriteLine("Invalid action."); break;
                 }
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 Console.WriteLine($"System Error: {ex.Message}");
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!, MethodBase.GetCurrentMethod()!.Name, $"Error: {ex.Message}");
             }
@@ -158,7 +175,10 @@ internal class Program
     // --- 2. תפריט מבחנים ---
     private static void TestMenu()
     {
+        //  תפריט ניהול מבחנים
+        //  מאפשר למשתמש לבצע פעולות CRUD על אובייקטים מסוג Test
         bool back = false;
+        //  לולאה עד שהמשתמש בוחר לחזור לתפריט הראשי
         while (!back)
         {
             Console.WriteLine("\n--- Manage Tests ---");
@@ -169,9 +189,9 @@ internal class Program
             Console.WriteLine("4. Update Test (Update)");
             Console.WriteLine("5. Delete Test (Delete)");
             Console.Write("Choose an action: ");
-
+            //  קבלת בחירת המשתמש
             if (!int.TryParse(Console.ReadLine(), out int action)) continue;
-
+            //  טיפול בבחירת המשתמש
             try
             {
                 switch (action)
@@ -205,7 +225,8 @@ internal class Program
                     default: Console.WriteLine("Invalid action."); break;
                 }
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 Console.WriteLine($"System Error: {ex.Message}");
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!, MethodBase.GetCurrentMethod()!.Name, $"Error: {ex.Message}");
             }
@@ -266,7 +287,8 @@ internal class Program
                     default: Console.WriteLine("Invalid action."); break;
                 }
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 Console.WriteLine($"System Error: {ex.Message}");
                 LogManager.WriteToLog(MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!, MethodBase.GetCurrentMethod()!.Name, $"Error: {ex.Message}");
             }
@@ -306,7 +328,7 @@ internal class Program
                         int SelectedAnswerId = int.Parse(Console.ReadLine()!);
 
 
-                        StudentQuestion newSq = new StudentQuestion(0, studentId,TestId, questionId, SelectedAnswerId);
+                        StudentQuestion newSq = new StudentQuestion(0, studentId, TestId, questionId, SelectedAnswerId);
                         int newId = s_dal.StudentQuestion.Create(newSq);
                         Console.WriteLine($"Student-Question added successfully! Auto-generated ID: {newId}");
                         break;
@@ -324,7 +346,7 @@ internal class Program
                         Console.Write("Enter New Selected Answer ID: ");
                         int newSelectedAnswerId = int.Parse(Console.ReadLine()!);
 
-                        StudentQuestion updatedSq = new StudentQuestion(id,updateId, newStudentId, newQuestionId, newSelectedAnswerId);
+                        StudentQuestion updatedSq = new StudentQuestion(id, updateId, newStudentId, newQuestionId, newSelectedAnswerId);
                         s_dal.StudentQuestion.Update(updatedSq);
                         Console.WriteLine("Student-Question updated successfully!");
                         break;
@@ -332,9 +354,10 @@ internal class Program
                     default: Console.WriteLine("Invalid action."); break;
                 }
             }
-            catch (Exception ex) {
+            catch (Exception ex)
+            {
                 Console.WriteLine($"System Error: {ex.Message}");
-                LogManager.WriteToLog(MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!, MethodBase.GetCurrentMethod()!.Name, $"Error: {ex.Message}"); 
+                LogManager.WriteToLog(MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!, MethodBase.GetCurrentMethod()!.Name, $"Error: {ex.Message}");
             }
         }
     }

@@ -1,13 +1,13 @@
 ﻿using DalFacade.DalApi;
 using DalFacade.DO;
-using DO;
 using System.Reflection;
 using Tools;
 
 namespace Dal;
-
+//  מימוש ממשק IQuestion עבור ניהול אובייקטי Question
 internal class DalQuestion : IQuestion
 {
+    //  יצירת אובייקט Question חדש
     public int Create(Question item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -23,11 +23,12 @@ internal class DalQuestion : IQuestion
         LogManager.WriteToLog(projectName, funcName, $"Finished Create Question with ID: {item.Id}");
         return item.Id;
     }
+    //  קריאה של אובייקט Question לפי תנאי מסנן
     public Question? Read(Func<Question, bool> filter)
     {
         return DataSource.Questions.FirstOrDefault(filter);
     }
-
+    //  קריאה של כל האובייקטים מסוג Question, עם אפשרות לסנן
     public Question? Read(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -40,6 +41,7 @@ internal class DalQuestion : IQuestion
         LogManager.WriteToLog(projectName, funcName, $"Finished Read Question for ID: {id}");
         return question;
     }
+    //  קריאה של כל האובייקטים מסוג Question, עם אפשרות לסנן
     public List<Question?> ReadAll(Func<Question, bool>? filter = null)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -54,6 +56,7 @@ internal class DalQuestion : IQuestion
         LogManager.WriteToLog(projectName, funcName, "Finished ReadAll Questions");
         return questions;
     }
+    //  עדכון אובייקט Question קיים
     public void Update(Question item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -68,6 +71,7 @@ internal class DalQuestion : IQuestion
 
         LogManager.WriteToLog(projectName, funcName, $"Finished Update Question with ID: {item.Id}");
     }
+    //  מחיקה של אובייקט Question לפי מזהה
     public void Delete(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;

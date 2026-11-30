@@ -6,9 +6,11 @@ using System.Xml.Linq;
 
 static class DalConfig
 {
+    //  שם ה-DAL הנבחר מתוך קובץ התצורה
     internal static string s_dalName;
+    //  מילון שמכיל את שמות החבילות של ה-DAL השונים
     internal static Dictionary<string, string> s_dalPackages;
-
+    //  אתחול סטטי של DalConfig
     static DalConfig()
     {
         DirectoryInfo? dir = new DirectoryInfo(AppContext.BaseDirectory);
@@ -25,7 +27,7 @@ static class DalConfig
         s_dalPackages = packages.ToDictionary(p => "" + p.Name, p => p.Value);
     }
 }
-
+//  חריגות מותאמות אישית עבור DalConfig
 [Serializable]
 public class DalConfigException : Exception
 {

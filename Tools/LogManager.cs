@@ -1,84 +1,90 @@
-﻿using System;
-using System.IO;
-
-namespace Tools
+﻿namespace Tools
 {
+    //  מנהל לוגים
     public static class LogManager
     {
-        // הניתוב היחסי לתיקיית קבצי הלוג של הפרויקט
+        //  שם תיקיית הלוגים הבסיסית
         private const string BASE_LOG_DIR = "Log";
-
-        // פונקציה לקבלת ניתוב התיקייה הנוכחית (לפי חודש ושנה)
         private static string GetCurrentMonthDirectory()
         {
             DateTime now = DateTime.Now;
-            // יוצר מחרוזת בסגנון "MM-yyyy", למשל "11-2026"
+            //  יוצר שם תיקייה חודשית בפורמט "MM-yyyy"
             string monthFolder = $"{now.Month:D2}-{now.Year}";
-
-            // מחזיר את הנתיב המלא: "Log/11-2026" (מתאים לסביבת העבודה הנוכחית)
+            //  מחזיר נתיב מלא: "[BaseDir]/Log/MM-yyyy"
             return Path.Combine(AppDomain.CurrentDomain.BaseDirectory, BASE_LOG_DIR, monthFolder);
         }
 
-        // פונקציה לקבלת ניתוב הקובץ הנוכחי (לפי יום)
+
         private static string GetCurrentDayFilePath()
         {
+
             DateTime now = DateTime.Now;
-            // יוצר שם קובץ בסגנון "dd-MM-yyyy.log", למשל "10-11-2026.log"
+
             string fileName = $"{now.Day:D2}-{now.Month:D2}-{now.Year}.log";
 
             string directoryPath = GetCurrentMonthDirectory();
+
+            //  חבר לנתיב מלא
             return Path.Combine(directoryPath, fileName);
         }
-        // פונקציה לכתיבה לקובץ הלוג
+
         public static void WriteToLog(string projectName, string funcName, string message)
         {
+
             string directoryPath = GetCurrentMonthDirectory();
             string filePath = GetCurrentDayFilePath();
 
-            // וידוא שהתיקייה קיימת - ואם לא, יצירתה
+            //  וידוא שהתיקייה קיימת
             if (!Directory.Exists(directoryPath))
             {
                 Directory.CreateDirectory(directoryPath);
             }
 
-            // יצירת מחרוזת הלוג בתבנית הנדרשת
+            // יוצר שורת לוג בפורמט: "תאריך ושעה | שם פרויקט.שם פונקציה: הודעה"
             string logEntry = $"{DateTime.Now}\t{projectName}.{funcName}:\t{message}\n";
 
-            // הוספת השורה לקובץ. הפונקציה AppendAllText יוצרת את הקובץ אם הוא לא קיים.
+            //  כותב לקובץ (AppendAllText יוצר אם לא קיים)
             File.AppendAllText(filePath, logEntry);
         }
 
-        // פונקציה לניקוי קבצי לוג ישנים (מעל חודשיים)
+
         public static void CleanOldLogs()
         {
+
+            //  קובע את הנתיב הבסיסי של תיקיית הלוגים
             string baseDir = Path.Combine(AppDomain.CurrentDomain.BaseDirectory, BASE_LOG_DIR);
 
+            // בודק אם קיים
             if (!Directory.Exists(baseDir))
             {
-                return; // אם התיקייה הראשית לא קיימת, אין מה לנקות
+                return;  // אין תיקייה = אין מה לנקות
             }
 
+            //  קובע תאריך סף (היום פחות חודשיים)
             DateTime thresholdDate = DateTime.Now.AddMonths(-2);
-
-            // עובר על כל התיקיות תחת תיקיית Log
+            //  מקבל את כל התיקיות בתיקיית הלוגים
             string[] directories = Directory.GetDirectories(baseDir);
+
             foreach (string dir in directories)
             {
-                // קבלת שם התיקייה בלבד (ללא הנתיב המלא)
+                //מקבל את שם התיקייה בלבד (ללא הנתיב המלא)
                 string dirName = new DirectoryInfo(dir).Name;
 
-                // ניסיון לפרק את שם התיקייה לחודש ושנה
+                //  מפרק את שם התיקייה לחודש ושנה
                 string[] parts = dirName.Split('-');
+
+                //  בודק אם ישנם שני חלקים (חודש ושנה) ואם הם מספרים תקינים
                 if (parts.Length == 2 &&
                     int.TryParse(parts[0], out int month) &&
                     int.TryParse(parts[1], out int year))
                 {
-                    // יצירת תאריך המייצג את התיקייה (היום הראשון באותו חודש)
+                    //  יוצר תאריך מהחודש והשנה של התיקייה
                     DateTime dirDate = new DateTime(year, month, 1);
 
-                    // אם התאריך ישן יותר מחודשיים, מוחקים את התיקייה וכל תוכנה
+                    //  אם התאריך של התיקייה ישן יותר מתאריך הסף, מוחק את התיקייה עם כל תוכנה
                     if (dirDate < new DateTime(thresholdDate.Year, thresholdDate.Month, 1))
                     {
+                        //  מחיקת התיקייה הישנה
                         Directory.Delete(dir, true);
                     }
                 }

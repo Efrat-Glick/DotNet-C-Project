@@ -1,13 +1,13 @@
 ﻿using DalFacade.DalApi;
-using DalFacade.DO;
 using DO;
-using Tools;
 using System.Reflection;
+using Tools;
 
 namespace Dal;
-
+//מימוש ממשק IAnswer עבור ניהול אובייקטי Answer
 internal class DalAnswer : IAnswer
 {
+    //  יצירת אובייקט Answer חדש
     public int Create(Answer item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -24,6 +24,7 @@ internal class DalAnswer : IAnswer
         return item.Id;
     }
 
+    //  קריאה של אובייקט Answer לפי מזהה
     public Answer? Read(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -36,10 +37,12 @@ internal class DalAnswer : IAnswer
         LogManager.WriteToLog(projectName, funcName, $"Finished Read Answer for ID: {id}");
         return answer;
     }
+    //  קריאה של אובייקט Answer לפי תנאי מסנן
     public Answer? Read(Func<Answer, bool> filter)
     {
         return DataSource.Answers.FirstOrDefault(filter);
     }
+    //  קריאה של כל האובייקטים מסוג Answer, עם אפשרות לסנן
     public List<Answer?> ReadAll(Func<Answer, bool>? filter = null)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -53,6 +56,7 @@ internal class DalAnswer : IAnswer
         LogManager.WriteToLog(projectName, funcName, "Finished ReadAll Answers");
         return answers;
     }
+    //  עדכון אובייקט Answer קיים
     public void Update(Answer item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -66,6 +70,7 @@ internal class DalAnswer : IAnswer
 
         LogManager.WriteToLog(projectName, funcName, $"Finished Update Answer with ID: {item.Id}");
     }
+    //  מחיקה של אובייקט Answer לפי מזהה
     public void Delete(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;

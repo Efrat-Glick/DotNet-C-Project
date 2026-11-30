@@ -1,13 +1,13 @@
 ﻿using DalFacade.DalApi;
-using DalFacade.DO;
 using DO;
-using Tools;
 using System.Reflection;
+using Tools;
 
 namespace Dal;
-
+//מימוש ממשק IStudentQuestion עבור ניהול אובייקטי StudentQuestion
 internal class DalStudentQuestion : IStudentQuestion
 {
+    //  יצירת אובייקט StudentQuestion חדש
     public int Create(StudentQuestion item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -23,7 +23,7 @@ internal class DalStudentQuestion : IStudentQuestion
         LogManager.WriteToLog(projectName, funcName, $"Finished Create StudentQuestion with ID: {item.Id}");
         return item.Id;
     }
-
+    //  קריאה של אובייקט StudentQuestion לפי מזהה
     public StudentQuestion? Read(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -36,10 +36,12 @@ internal class DalStudentQuestion : IStudentQuestion
         LogManager.WriteToLog(projectName, funcName, $"Finished Read StudentQuestion for ID: {id}");
         return studentQuestion;
     }
+    //  קריאה של אובייקט StudentQuestion לפי תנאי מסנן
     public StudentQuestion? Read(Func<StudentQuestion, bool> filter)
     {
         return DataSource.StudentQuestions.FirstOrDefault(filter);
     }
+    //  קריאה של כל האובייקטים מסוג StudentQuestion, עם אפשרות לסנן
     public List<StudentQuestion?> ReadAll(Func<StudentQuestion, bool>? filter = null)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -54,6 +56,7 @@ internal class DalStudentQuestion : IStudentQuestion
         LogManager.WriteToLog(projectName, funcName, "Finished ReadAll StudentQuestions");
         return studentQuestions;
     }
+    //  עדכון אובייקט StudentQuestion קיים
     public void Update(StudentQuestion item)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
@@ -68,6 +71,7 @@ internal class DalStudentQuestion : IStudentQuestion
 
         LogManager.WriteToLog(projectName, funcName, $"Finished Update StudentQuestion with ID: {item.Id}");
     }
+    //  מחיקה של אובייקט StudentQuestion לפי מזהה
     public void Delete(int id)
     {
         string projectName = MethodBase.GetCurrentMethod()!.DeclaringType!.FullName!;
